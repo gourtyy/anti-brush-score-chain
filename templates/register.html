@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>注册 · 反刷分机制验证系统</title>
+  <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'css/all.min.css' %}" rel="stylesheet">
+  <link href="{% static 'css/auth.css' %}?v=3" rel="stylesheet">
+</head>
+<body class="auth-body">
+<div class="auth-shell">
+  <section class="auth-intro">
+    <span class="intro-tag"><i class="fa-solid fa-id-card"></i>读者身份 · 模拟网证核验</span>
+    <h1>用网号注册，<br>获得<em>唯一投票资格</em></h1>
+    <p>
+      账号只是登录凭证，真正决定能否打分的是网号核验后生成的身份。注册即可完成核验，
+      待运营完成链上锚定后，即可对已上架作品提交评分。
+    </p>
+    <ul class="auth-points">
+      <li><i class="fa-solid fa-user-shield"></i>身份只能本人注册</li>
+      <li><i class="fa-solid fa-eye-slash"></i>明文网号不上链</li>
+      <li><i class="fa-solid fa-check-double"></i>一人一书只投一票</li>
+    </ul>
+  </section>
+
+  <section class="auth-card">
+    <div class="auth-brand">
+      <div class="auth-logo"><i class="fa-solid fa-user-plus"></i></div>
+      <div>
+        <h2>读者实名注册</h2>
+        <span>核验通过即生成链上可锚定身份</span>
+      </div>
+    </div>
+
+    <div class="alert alert-info py-2 mb-3">
+      <i class="fa-solid fa-circle-info me-1"></i>
+      尚未接入国家网络身份认证公共服务，网号由本地模拟生成与核验；正式环境应由网证 App 下发。
+    </div>
+
+    {% for message in messages %}
+      <div class="alert alert-danger py-2 mb-2">{{ message }}</div>
+    {% endfor %}
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="row g-2 mb-3">
+        <div class="col-6">
+          <label class="form-label">用户名</label>
+          <input class="form-control" name="username" value="{{ form.username|default:'' }}" autocomplete="username" required>
+        </div>
+        <div class="col-6">
+          <label class="form-label">显示名</label>
+          <input class="form-control" name="display_name" value="{{ form.display_name|default:'' }}" placeholder="选填">
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">模拟网号</label>
+        <input class="form-control" name="net_id" value="{{ form.net_id|default:'' }}"
+               placeholder="例如 NID-202341503-8f3a" required>
+        <div class="form-text">正式环境由网证 App 下发，此处填写任意模拟网号即可</div>
+      </div>
+      <div class="row g-2 mb-3">
+        <div class="col-6">
+          <label class="form-label">密码</label>
+          <input class="form-control" type="password" name="password" autocomplete="new-password" required
+                 placeholder="至少 8 位">
+        </div>
+        <div class="col-6">
+          <label class="form-label">确认密码</label>
+          <input class="form-control" type="password" name="password2" autocomplete="new-password" required>
+        </div>
+      </div>
+      <button class="btn btn-auth w-100" type="submit">
+        <i class="fa-solid fa-fingerprint me-1"></i>核验并生成身份
+      </button>
+    </form>
+
+    <div class="auth-foot">
+      已有账号？<a href="{% url 'login' %}">返回登录</a>
+    </div>
+  </section>
+</div>
+</body>
+</html>

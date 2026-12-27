@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Microsoft YaHei, SimHei, sans-serif">
+  <rect width="960" height="540" fill="#ffffff"/>
+
+  <rect x="30" y="40" width="200" height="150" rx="10" fill="#FDEDED" stroke="#C24A4A" stroke-width="1.4"/>
+  <text x="130" y="68" text-anchor="middle" font-size="15" fill="#8E2F2F">攻击者能力</text>
+  <g font-size="13" fill="#5B2B2B">
+    <text x="52" y="96">批量注册账号</text>
+    <text x="52" y="122">重放任意请求</text>
+    <text x="52" y="148">读取链上公开数据</text>
+    <text x="52" y="174">控制多个真实身份</text>
+  </g>
+
+  <rect x="330" y="40" width="180" height="150" rx="10" fill="#FFF7E6" stroke="#C79A2E" stroke-width="1.4"/>
+  <text x="420" y="68" text-anchor="middle" font-size="15" fill="#8A6512">攻击面</text>
+  <g font-size="13" fill="#5C4510">
+    <text x="352" y="96">一号多投</text>
+    <text x="352" y="122">集中打极端分</text>
+    <text x="352" y="148">冒用他人身份</text>
+    <text x="352" y="174">伪造提交</text>
+  </g>
+
+  <rect x="600" y="40" width="330" height="150" rx="10" fill="#E6F6EC" stroke="#02743B" stroke-width="1.4"/>
+  <text x="765" y="68" text-anchor="middle" font-size="15" fill="#02743B">防护措施</text>
+  <g font-size="13" fill="#1F3A2C">
+    <text x="622" y="96">网号核验 + 链上锚定（一网号一身份）</text>
+    <text x="622" y="122">合约 nullifier 去重（一人一书一票）</text>
+    <text x="622" y="148">签名与地址绑定（不可冒用）</text>
+    <text x="622" y="174">截尾均值（削弱极端分影响）</text>
+  </g>
+
+  <g stroke="#7A8C81" stroke-width="1.6" marker-end="url(#arrow)">
+    <line x1="232" y1="115" x2="326" y2="115"/>
+    <line x1="512" y1="115" x2="596" y2="115"/>
+    <line x1="765" y1="192" x2="765" y2="276"/>
+  </g>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7A8C81"/>
+    </marker>
+  </defs>
+
+  <rect x="470" y="280" width="290" height="60" rx="10" fill="#02743B"/>
+  <text x="615" y="316" text-anchor="middle" font-size="15" fill="#ffffff">智能合约作为唯一执行者</text>
+
+  <rect x="120" y="380" width="720" height="120" rx="12" fill="#F6FBF8" stroke="#02743B" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <text x="480" y="406" text-anchor="middle" font-size="14" fill="#02743B">安全目标</text>
+  <g font-size="13" fill="#1F3A2C" text-anchor="middle">
+    <text x="270" y="440">身份唯一</text>
+    <text x="270" y="464">一个网号只对应一个链上身份</text>
+    <text x="480" y="440">表达唯一</text>
+    <text x="480" y="464">同一身份对同一作品最多一票</text>
+    <text x="690" y="440">行为可观测</text>
+    <text x="690" y="464">被拒提交留痕并可统计</text>
+  </g>
+
+  <text x="480" y="520" text-anchor="middle" font-size="12.5" fill="#5A6B61">信任根：国家网络身份（原型以模拟网号代替）；链下系统仅做业务编排与展示</text>
+</svg>

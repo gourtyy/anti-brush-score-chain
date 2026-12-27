@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}系统管理{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card mb-4">
+      <div class="card-body">
+        <h6 class="card-title mb-1">用户与角色</h6>
+        <p class="text-secondary small mb-3">勾选角色后点保存即时生效，用户下次刷新侧边栏就会变化。</p>
+        {% for row in user_rows %}
+          <div class="d-flex justify-content-between align-items-center border-bottom py-2 gap-3 flex-wrap">
+            <div class="small">
+              <span class="fw-semibold">{{ row.user.username }}</span>
+              <span class="text-secondary">{{ row.user.display_name }}</span>
+              <span class="badge text-bg-light ms-1">{{ row.user.role_names }}</span>
+              {% if row.user.is_superuser %}<span class="badge text-bg-dark">超管</span>{% endif %}
+            </div>
+            <form method="post" class="d-flex align-items-center gap-3 m-0">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="user_roles">
+              <input type="hidden" name="user" value="{{ row.user.pk }}">
+              {% for role in roles %}
+                <label class="form-check form-check-inline small mb-0">
+                  <input class="form-check-input" type="checkbox" name="roles" value="{{ role.pk }}"
+                         {% if role.pk in row.role_ids %}checked{% endif %}>
+                  {{ role.name }}
+                </label>
+              {% endfor %}
+              <button class="btn btn-sm btn-outline-primary">保存</button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h6 class="card-title mb-1">角色菜单</h6>
+        <p class="text-secondary small mb-3">决定该角色登录后能看到哪些侧边栏入口。</p>
+        {% for row in role_rows %}
+          <form method="post" class="border-bottom py-3">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="role_menus">
+            <input type="hidden" name="role" value="{{ row.role.pk }}">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <div class="small">
+                <span class="fw-semibold">{{ row.role.name }}</span>
+                <span class="text-secondary">（{{ row.role.code }}）</span>
+              </div>
+              <button class="btn btn-sm btn-outline-primary">保存</button>
+            </div>
+            <div class="d-flex flex-wrap gap-3">
+              {% for menu in menus %}
+                <label class="form-check small mb-0">
+                  <input class="form-check-input" type="checkbox" name="menus" value="{{ menu.pk }}"
+                         {% if menu.pk in row.menu_ids %}checked{% endif %}>
+                  <i class="fa-solid {{ menu.icon }} text-secondary me-1"></i>{{ menu.name }}
+                </label>
+              {% endfor %}
+            </div>
+          </form>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card mb-4">
+      <div class="card-body">
+        <h6 class="card-title mb-3">数据导出</h6>
+        <p class="text-secondary small">导出的 CSV 带 UTF-8 BOM，Excel 直接打开不乱码。</p>
+        <div class="d-grid gap-2">
+          <a class="btn btn-sm btn-outline-primary" href="{% url 'export_csv' 'scores' %}">
+            <i class="fa-solid fa-download me-1"></i>评分记录
+          </a>
+          <a class="btn btn-sm btn-outline-primary" href="{% url 'export_csv' 'attempts' %}">
+            <i class="fa-solid fa-download me-1"></i>拦截日志
+          </a>
+          <a class="btn btn-sm btn-outline-primary" href="{% url 'export_csv' 'attacks' %}">
+            <i class="fa-solid fa-download me-1"></i>攻击模拟
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h6 class="card-title mb-3">菜单维护</h6>
+        <table class="table table-sm align-middle mb-3">
+          <thead>
+            <tr class="small text-secondary"><th>菜单</th><th>路由</th><th class="text-end">排序</th></tr>
+          </thead>
+          <tbody>
+          {% for menu in menus %}
+            <tr>
+              <td><i class="fa-solid {{ menu.icon }} text-secondary me-1"></i>{{ menu.name }}</td>
+              <td class="mono">{{ menu.url_name|default:"—" }}</td>
+              <td class="text-end">{{ menu.sort }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="create_menu">
+          <div class="row g-2">
+            <div class="col-5"><input class="form-control form-control-sm" name="name" placeholder="菜单名" required></div>
+            <div class="col-4"><input class="form-control form-control-sm" name="url_name" placeholder="路由名"></div>
+            <div class="col-3"><input class="form-control form-control-sm" name="sort" type="number" value="95"></div>
+            <div class="col-8"><input class="form-control form-control-sm" name="icon" placeholder="图标，如 fa-file"></div>
+            <div class="col-4"><button class="btn btn-sm btn-outline-primary w-100">新增</button></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}作品管理{% endblock %}
+
+{% block content %}
+<div class="card mb-4">
+  <div class="card-body">
+    <h6 class="card-title mb-3">新增作品</h6>
+    <form method="post" class="row g-2 align-items-end">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="create">
+      <div class="col-md-4">
+        <label class="form-label small text-secondary">书名</label>
+        <input class="form-control form-control-sm" name="title" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small text-secondary">作者</label>
+        <input class="form-control form-control-sm" name="author" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small text-secondary">分类</label>
+        <input class="form-control form-control-sm" name="category" placeholder="选填">
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-sm btn-primary w-100">上架作品</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h6 class="card-title mb-0">作品列表</h6>
+      <span class="text-secondary small">
+        下架为软删除：页面隐藏，链上历史评分与交易记录全部保留，可随时恢复
+      </span>
+    </div>
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr class="small text-secondary">
+            <th>书名</th><th>作者</th><th>分类</th>
+            <th class="text-end">评分数</th><th>状态</th><th>更新时间</th><th class="text-end">操作</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for book in books %}
+          <tr>
+            <td>{{ book.title }}</td>
+            <td class="text-secondary">{{ book.author }}</td>
+            <td class="text-secondary">{{ book.category|default:"—" }}</td>
+            <td class="text-end">{{ book.score_count }}</td>
+            <td>
+              {% if book.is_active %}
+                <span class="badge text-bg-success">上架中</span>
+              {% else %}
+                <span class="badge text-bg-secondary">已下架</span>
+              {% endif %}
+            </td>
+            <td class="small text-secondary">{{ book.updated_at|date:"m-d H:i" }}</td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-secondary" href="{% url 'book_edit' book.pk %}">编辑</a>
+              <form method="post" class="d-inline">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="toggle">
+                <input type="hidden" name="book" value="{{ book.pk }}">
+                <button class="btn btn-sm {% if book.is_active %}btn-outline-danger{% else %}btn-outline-success{% endif %}">
+                  {% if book.is_active %}下架{% else %}恢复{% endif %}
+                </button>
+              </form>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7" class="text-center text-secondary py-4">还没有作品，先在上方新增</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

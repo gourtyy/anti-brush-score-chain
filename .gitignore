@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.env
+*.log
+.venv/
+venv/
+
+# 论文正文不入库，仓库只保留 docs/ 下的章节 md 与图表
+docs/毕业论文_向广杉.docx
+# 临时截图目录
+.screenshots/

@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}打分与去重{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-body">
+        <h6 class="card-title">提交评分</h6>
+        <p class="text-muted small">
+          提交后由后端派生签名并调用合约。同一身份对同一本书只能成功一次，
+          重复提交会被合约 revert。
+        </p>
+        {% if not identities %}
+          <div class="alert alert-warning py-2 small">
+            你还没有可用的身份。请先到「身份」页面确认锚定状态，或联系运营完成锚定。
+          </div>
+        {% endif %}
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label small text-muted">身份</label>
+            <select class="form-select" name="identity" id="identity-select" required>
+              {% for identity in identities %}
+                <option value="{{ identity.pk }}">{{ identity.nickname }}（{{ identity.address|slice:":10" }}…）</option>
+              {% empty %}
+                <option value="">暂无已锚定身份</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small text-muted">作品</label>
+            <select class="form-select" name="book" id="book-select" required>
+              {% for book in books %}
+                <option value="{{ book.pk }}" data-title="{{ book.title }}（{{ book.author }}）">
+                  {{ book.title }}（{{ book.author }}）
+                </option>
+              {% empty %}
+                <option value="">暂无作品</option>
+              {% endfor %}
+            </select>
+            <div class="form-text" id="voted-hint"></div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small text-muted">评分（1–10）</label>
+            <input class="form-control" type="number" name="score" min="1" max="10" value="8" required>
+          </div>
+          <button class="btn btn-primary w-100" type="submit"
+                  {% if not chain_status.connected %}disabled title="链未连接，请先启动 Ganache"{% endif %}>签名并提交上链</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card mb-4">
+      <div class="card-body">
+        <h6 class="card-title mb-3">作品评分概览</h6>
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr class="small text-muted"><th>作品</th><th>作者</th><th class="text-end">笔数</th><th class="text-end">均值</th><th class="text-end">截尾均值</th></tr>
+          </thead>
+          <tbody>
+          {% for book in books %}
+            <tr>
+              <td>{{ book.title }}</td>
+              <td class="text-muted">{{ book.author }}</td>
+              <td class="text-end">{{ book.stat.count }}</td>
+              <td class="text-end">{{ book.stat.average }}</td>
+              <td class="text-end text-muted">{{ book.stat.trimmed_average }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5" class="text-center text-muted py-4">暂无作品</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card mb-4">
+      <div class="card-body">
+        <h6 class="card-title mb-3">最近上链的评分</h6>
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr class="small text-muted"><th>身份</th><th>作品</th><th class="text-end">分数</th><th>区块</th><th>交易</th></tr>
+          </thead>
+          <tbody>
+          {% for record in page %}
+            <tr>
+              <td>{{ record.identity.nickname }}</td>
+              <td>{{ record.book.title }}</td>
+              <td class="text-end">{{ record.score }}</td>
+              <td class="mono">{{ record.block_number }}</td>
+              <td class="mono truncate" title="{{ record.tx_hash }}">{{ record.tx_hash|slice:":16" }}…</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5" class="text-center text-muted py-4">还没有成功的评分</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        {% include "_pager.html" %}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h6 class="card-title mb-3">最近被拦截的提交</h6>
+        <table class="table table-sm align-middle mb-0">
+          <thead>
+            <tr class="small text-muted"><th>类型</th><th>身份</th><th>作品</th><th>原因</th></tr>
+          </thead>
+          <tbody>
+          {% for log in blocked %}
+            <tr>
+              <td><span class="badge text-bg-light">{{ log.get_kind_display }}</span></td>
+              <td>{{ log.identity.nickname|default:"—" }}</td>
+              <td>{{ log.book.title|default:"—" }}</td>
+              <td class="text-danger small">{{ log.reason }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="4" class="text-center text-muted py-4">暂无拦截记录，试着重复打一次分</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{ voted|json_script:"voted-data" }}
+<script>
+  const voted = JSON.parse(document.getElementById("voted-data").textContent);
+  const identitySelect = document.getElementById("identity-select");
+  const bookSelect = document.getElementById("book-select");
+  const hint = document.getElementById("voted-hint");
+
+  function refreshVoted() {
+    const map = voted[identitySelect.value] || {};
+    let votedCount = 0;
+    [...bookSelect.options].forEach((opt) => {
+      if (!opt.dataset.title) return;
+      const score = map[opt.value];
+      const done = score !== undefined;
+      opt.disabled = done;
+      opt.textContent = done ? `${opt.dataset.title}　已投 ${score} 分` : opt.dataset.title;
+      if (done) votedCount += 1;
+    });
+    const first = [...bookSelect.options].find((opt) => !opt.disabled && opt.value);
+    if (first) bookSelect.value = first.value;
+    hint.textContent = votedCount
+      ? `该身份已投 ${votedCount} 本，已投作品不可重复提交`
+      : "该身份尚未对任何作品打分";
+  }
+
+  identitySelect.addEventListener("change", refreshVoted);
+  refreshVoted();
+</script>
+{% endblock %}

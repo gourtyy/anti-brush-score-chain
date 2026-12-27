@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" font-family="Microsoft YaHei, SimHei, sans-serif">
+  <rect width="900" height="620" fill="#ffffff"/>
+
+  <rect x="60" y="60" width="780" height="96" rx="10" fill="#F1F8F4" stroke="#02743B" stroke-width="1.4"/>
+  <text x="76" y="88" font-size="13" fill="#02743B">表现层</text>
+  <g font-size="12.5" fill="#1F3A2C">
+    <rect x="150" y="96" width="150" height="40" rx="6" fill="#ffffff" stroke="#9BB8A8"/>
+    <text x="225" y="121" text-anchor="middle">工作台 / 身份页</text>
+    <rect x="318" y="96" width="150" height="40" rx="6" fill="#ffffff" stroke="#9BB8A8"/>
+    <text x="393" y="121" text-anchor="middle">打分 / 统计页</text>
+    <rect x="486" y="96" width="150" height="40" rx="6" fill="#ffffff" stroke="#9BB8A8"/>
+    <text x="561" y="121" text-anchor="middle">攻击 / 拦截页</text>
+    <rect x="654" y="96" width="150" height="40" rx="6" fill="#ffffff" stroke="#9BB8A8"/>
+    <text x="729" y="121" text-anchor="middle">系统管理页</text>
+  </g>
+
+  <rect x="60" y="186" width="780" height="96" rx="10" fill="#F1F8F4" stroke="#02743B" stroke-width="1.4"/>
+  <text x="76" y="214" font-size="13" fill="#02743B">应用层</text>
+  <g font-size="12.5" fill="#1F3A2C">
+    <rect x="150" y="222" width="150" height="40" rx="6" fill="#ffffff" stroke="#9BB8A8"/>
+    <text x="225" y="247" text-anchor="middle">视图与表单校验</text>
+    <rect x="318" y="222" width="150" height="40" rx="6" fill="#ffffff" stroke="#9BB8A8"/>
+    <text x="393" y="247" text-anchor="middle">五表 RBAC</text>
+    <rect x="486" y="222" width="150" height="40" rx="6" fill="#ffffff" stroke="#9BB8A8"/>
+    <text x="561" y="247" text-anchor="middle">拦截分类与留痕</text>
+    <rect x="654" y="222" width="150" height="40" rx="6" fill="#ffffff" stroke="#9BB8A8"/>
+    <text x="729" y="247" text-anchor="middle">对账与导出</text>
+  </g>
+
+  <rect x="60" y="312" width="780" height="96" rx="10" fill="#F1F8F4" stroke="#02743B" stroke-width="1.4"/>
+  <text x="76" y="340" font-size="13" fill="#02743B">服务层</text>
+  <g font-size="12.5" fill="#1F3A2C">
+    <rect x="150" y="348" width="150" height="40" rx="6" fill="#ffffff" stroke="#9BB8A8"/>
+    <text x="225" y="373" text-anchor="middle">身份派生与锚定</text>
+    <rect x="318" y="348" width="150" height="40" rx="6" fill="#ffffff" stroke="#9BB8A8"/>
+    <text x="393" y="373" text-anchor="middle">签名与提交</text>
+    <rect x="486" y="348" width="150" height="40" rx="6" fill="#ffffff" stroke="#9BB8A8"/>
+    <text x="561" y="373" text-anchor="middle">聚合计与缓存</text>
+    <rect x="654" y="348" width="150" height="40" rx="6" fill="#ffffff" stroke="#9BB8A8"/>
+    <text x="729" y="373" text-anchor="middle">事件读取与对账</text>
+  </g>
+
+  <rect x="60" y="438" width="360" height="96" rx="10" fill="#EAF3FB" stroke="#3B7CB8" stroke-width="1.4"/>
+  <text x="76" y="466" font-size="13" fill="#2C5C7A">存储层</text>
+  <g font-size="12.5" fill="#1F3A2C">
+    <rect x="150" y="474" width="120" height="40" rx="6" fill="#ffffff" stroke="#9DB6C8"/>
+    <text x="210" y="499" text-anchor="middle">MySQL</text>
+    <rect x="288" y="474" width="120" height="40" rx="6" fill="#ffffff" stroke="#9DB6C8"/>
+    <text x="348" y="499" text-anchor="middle">缓存层</text>
+  </g>
+
+  <rect x="480" y="438" width="360" height="96" rx="10" fill="#FFF7E6" stroke="#C79A2E" stroke-width="1.4"/>
+  <text x="496" y="466" font-size="13" fill="#8A6512">链上层</text>
+  <g font-size="12.5" fill="#1F3A2C">
+    <rect x="570" y="474" width="120" height="40" rx="6" fill="#ffffff" stroke="#D8C08A"/>
+    <text x="630" y="499" text-anchor="middle">Ganache 节点</text>
+    <rect x="708" y="474" width="120" height="40" rx="6" fill="#ffffff" stroke="#D8C08A"/>
+    <text x="768" y="499" text-anchor="middle">评分合约</text>
+  </g>
+
+  <g stroke="#7A8C81" stroke-width="1.6" marker-end="url(#ar)">
+    <line x1="450" y1="156" x2="450" y2="182"/>
+    <line x1="450" y1="282" x2="450" y2="308"/>
+    <line x1="450" y1="408" x2="450" y2="434"/>
+  </g>
+  <line x1="424" y1="434" x2="676" y2="434" stroke="#7A8C81" stroke-width="1.6" marker-end="url(#ar)"/>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7A8C81"/>
+    </marker>
+  </defs>
+
+  <text x="450" y="572" font-size="12.5" fill="#6B7C72" text-anchor="middle">链下负责身份派生、签名与业务编排，链上只保存锚定哈希、票据编号与分数</text>
+  <text x="450" y="600" font-size="12.5" fill="#6B7C72" text-anchor="middle">图 4-1 系统总体架构</text>
+</svg>

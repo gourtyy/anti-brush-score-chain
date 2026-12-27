@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="Microsoft YaHei, SimHei, sans-serif">
+  <rect width="960" height="600" fill="#ffffff"/>
+  <rect x="250" y="26" width="460" height="548" rx="18" fill="#F6FBF8" stroke="#02743B" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="480" y="56" text-anchor="middle" font-size="15" fill="#02743B">反刷分机制系统</text>
+
+  <g stroke="#9BB8A8" stroke-width="1.2" fill="none">
+    <line x1="152" y1="182" x2="374" y2="112"/>
+    <line x1="152" y1="178" x2="366" y2="198"/>
+    <line x1="152" y1="192" x2="368" y2="286"/>
+    <line x1="152" y1="362" x2="374" y2="118"/>
+    <line x1="152" y1="368" x2="366" y2="288"/>
+    <line x1="152" y1="374" x2="368" y2="466"/>
+    <line x1="808" y1="292" x2="592" y2="292"/>
+    <line x1="808" y1="300" x2="592" y2="376"/>
+    <line x1="808" y1="308" x2="592" y2="466"/>
+  </g>
+
+  <g font-size="14" fill="#1F3A2C">
+    <ellipse cx="480" cy="110" rx="108" ry="27" fill="#E6F6EC" stroke="#02743B" stroke-width="1.4"/>
+    <text x="480" y="115" text-anchor="middle">身份锚定</text>
+    <ellipse cx="480" cy="200" rx="108" ry="27" fill="#E6F6EC" stroke="#02743B" stroke-width="1.4"/>
+    <text x="480" y="205" text-anchor="middle">打分去重</text>
+    <ellipse cx="480" cy="290" rx="108" ry="27" fill="#E6F6EC" stroke="#02743B" stroke-width="1.4"/>
+    <text x="480" y="295" text-anchor="middle">聚合统计</text>
+    <ellipse cx="480" cy="380" rx="108" ry="27" fill="#E6F6EC" stroke="#02743B" stroke-width="1.4"/>
+    <text x="480" y="385" text-anchor="middle">攻击模拟</text>
+    <ellipse cx="480" cy="470" rx="108" ry="27" fill="#E6F6EC" stroke="#02743B" stroke-width="1.4"/>
+    <text x="480" y="475" text-anchor="middle">拦截记录</text>
+  </g>
+
+  <g stroke="#1F3A2C" stroke-width="1.6" fill="none">
+    <circle cx="120" cy="140" r="16" fill="#ffffff"/>
+    <line x1="120" y1="156" x2="120" y2="202"/>
+    <line x1="94" y1="172" x2="146" y2="172"/>
+    <line x1="120" y1="202" x2="98" y2="242"/>
+    <line x1="120" y1="202" x2="142" y2="242"/>
+
+    <circle cx="120" cy="330" r="16" fill="#ffffff"/>
+    <line x1="120" y1="346" x2="120" y2="392"/>
+    <line x1="94" y1="362" x2="146" y2="362"/>
+    <line x1="120" y1="392" x2="98" y2="432"/>
+    <line x1="120" y1="392" x2="142" y2="432"/>
+
+    <circle cx="840" cy="250" r="16" fill="#ffffff"/>
+    <line x1="840" y1="266" x2="840" y2="312"/>
+    <line x1="814" y1="282" x2="866" y2="282"/>
+    <line x1="840" y1="312" x2="818" y2="352"/>
+    <line x1="840" y1="312" x2="862" y2="352"/>
+  </g>
+  <g font-size="14" fill="#1F3A2C" text-anchor="middle">
+    <text x="120" y="266">读者</text>
+    <text x="120" y="456">运营</text>
+    <text x="840" y="376">管理员</text>
+  </g>
+  <text x="480" y="560" text-anchor="middle" font-size="13" fill="#5A6B61">读者参与投票，运营负责锚定与告警，管理员负责模拟与审计</text>
+</svg>

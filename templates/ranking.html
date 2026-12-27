@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}作品排行榜{% endblock %}
+
+{% block content %}
+<style>
+  .dist { display: flex; height: 10px; width: 160px; border-radius: 5px; overflow: hidden; background: #e2e8f0; }
+  .dist .seg { height: 100%; }
+  .dist .seg:nth-child(1) { background: #dc2626; }
+  .dist .seg:nth-child(2) { background: #ea580c; }
+  .dist .seg:nth-child(3) { background: #f59e0b; }
+  .dist .seg:nth-child(4) { background: #eab308; }
+  .dist .seg:nth-child(5) { background: #a3a30f; }
+  .dist .seg:nth-child(6) { background: #65a30d; }
+  .dist .seg:nth-child(7) { background: #22c55e; }
+  .dist .seg:nth-child(8) { background: #16a34a; }
+  .dist .seg:nth-child(9) { background: #059669; }
+  .dist .seg:nth-child(10) { background: #047857; }
+</style>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <h5 class="card-title mb-1">作品排行榜</h5>
+    <p class="text-secondary small mb-0">
+      按截尾均值降序排列，仅统计已上架作品；分布条从左到右为 1–10 分。
+      截尾均值会削掉两端极端分，比简单均值更难被刷分拉升。
+    </p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <table class="table align-middle mb-0">
+      <thead>
+        <tr class="small text-secondary">
+          <th style="width: 60px;">名次</th><th>作品</th><th>作者</th>
+          <th class="text-end">有效票数</th><th class="text-end">简单均值</th>
+          <th class="text-end">截尾均值</th><th>分数分布</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for row in rows %}
+        <tr>
+          <td>
+            {% if row.rank <= 3 %}
+              <span class="badge text-bg-warning">#{{ row.rank }}</span>
+            {% else %}
+              <span class="text-secondary">#{{ row.rank }}</span>
+            {% endif %}
+          </td>
+          <td class="fw-semibold">{{ row.book.title }}</td>
+          <td class="text-secondary">{{ row.book.author }}</td>
+          <td class="text-end">{{ row.stat.count }}</td>
+          <td class="text-end">{{ row.stat.average }}</td>
+          <td class="text-end fw-semibold">{{ row.stat.trimmed_average }}</td>
+          <td>
+            <div class="dist">
+              {% for bar in row.bars %}
+                <div class="seg" style="width: {% widthratio bar.count row.stat.count 100 %}%;"
+                     title="{{ bar.score }} 分：{{ bar.count }} 人"></div>
+              {% endfor %}
+            </div>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="7" class="text-center text-secondary py-4">还没有上架作品</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

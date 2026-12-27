@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="Microsoft YaHei, SimHei, sans-serif">
+  <rect width="720" height="400" fill="#ffffff"/>
+  <g stroke="#E3EAE6" stroke-width="1">
+    <line x1="90" y1="330" x2="660" y2="330"/>
+    <line x1="90" y1="265" x2="660" y2="265"/>
+    <line x1="90" y1="200" x2="660" y2="200"/>
+    <line x1="90" y1="135" x2="660" y2="135"/>
+    <line x1="90" y1="70" x2="660" y2="70"/>
+  </g>
+  <g font-size="12" fill="#6B7C72" text-anchor="end">
+    <text x="82" y="334">0</text>
+    <text x="82" y="269">5</text>
+    <text x="82" y="204">10</text>
+    <text x="82" y="139">15</text>
+    <text x="82" y="74">20</text>
+  </g>
+  <text x="30" y="200" font-size="12" fill="#6B7C72" transform="rotate(-90 30 200)" text-anchor="middle">提交次数</text>
+
+  <g>
+    <rect x="120" y="317" width="34" height="13" fill="#0F9D58"/>
+    <text x="137" y="310" font-size="12" fill="#0F9D58" text-anchor="middle">1</text>
+    <rect x="160" y="83" width="34" height="247" fill="#F2A03D"/>
+    <text x="177" y="76" font-size="12" fill="#B87318" text-anchor="middle">19</text>
+
+    <rect x="285" y="70" width="34" height="260" fill="#F2A03D"/>
+    <text x="302" y="63" font-size="12" fill="#B87318" text-anchor="middle">20</text>
+
+    <rect x="415" y="265" width="34" height="65" fill="#0F9D58"/>
+    <text x="432" y="258" font-size="12" fill="#0F9D58" text-anchor="middle">5</text>
+
+    <rect x="580" y="291" width="34" height="39" fill="#F2A03D"/>
+    <text x="597" y="284" font-size="12" fill="#B87318" text-anchor="middle">3</text>
+  </g>
+
+  <g font-size="13" fill="#33443B" text-anchor="middle">
+    <text x="157" y="352">重放攻击首次</text>
+    <text x="302" y="352">重放攻击重复运行</text>
+    <text x="432" y="352">协同刷分</text>
+    <text x="597" y="352">伪造提交</text>
+  </g>
+
+  <g font-size="12" fill="#33443B">
+    <rect x="470" y="86" width="14" height="14" fill="#0F9D58"/>
+    <text x="490" y="98">成功上链</text>
+    <rect x="560" y="86" width="14" height="14" fill="#F2A03D"/>
+    <text x="580" y="98">被拦截</text>
+  </g>
+  <text x="375" y="382" font-size="12.5" fill="#6B7C72" text-anchor="middle">图 5-3 三类攻击的成功与拦截数量（《星海拾遗》）</text>
+</svg>

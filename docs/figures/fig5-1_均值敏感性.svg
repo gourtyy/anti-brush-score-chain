@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" font-family="Microsoft YaHei, SimHei, sans-serif">
+  <rect width="820" height="420" fill="#ffffff"/>
+
+  <g stroke="#E3EAE6" stroke-width="1">
+    <line x1="90" y1="330" x2="440" y2="330"/>
+    <line x1="90" y1="267" x2="440" y2="267"/>
+    <line x1="90" y1="204" x2="440" y2="204"/>
+    <line x1="90" y1="141" x2="440" y2="141"/>
+    <line x1="90" y1="78" x2="440" y2="78"/>
+  </g>
+  <g font-size="11.5" fill="#6B7C72" text-anchor="end">
+    <text x="82" y="334">7.0</text>
+    <text x="82" y="271">8.0</text>
+    <text x="82" y="208">9.0</text>
+    <text x="82" y="145">10.0</text>
+  </g>
+  <text x="66" y="204" font-size="11.5" fill="#6B7C72" text-anchor="middle" transform="rotate(-90 66 204)">平均分</text>
+
+  <polyline points="120,267 210,231 300,204 390,183" fill="none" stroke="#0F9D58" stroke-width="2.2"/>
+  <polyline points="120,267 210,229 300,196 390,174" fill="none" stroke="#F2A03D" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <g fill="#0F9D58">
+    <circle cx="120" cy="267" r="4"/><circle cx="210" cy="231" r="4"/>
+    <circle cx="300" cy="204" r="4"/><circle cx="390" cy="183" r="4"/>
+  </g>
+  <g fill="#F2A03D">
+    <circle cx="120" cy="267" r="4"/><circle cx="210" cy="229" r="4"/>
+    <circle cx="300" cy="196" r="4"/><circle cx="390" cy="174" r="4"/>
+  </g>
+  <g font-size="11.5" fill="#0F7A46" text-anchor="middle">
+    <text x="120" y="256">8.00</text><text x="210" y="221">8.57</text>
+    <text x="300" y="193">9.00</text><text x="390" y="172">9.33</text>
+  </g>
+  <g font-size="11.5" fill="#B87318" text-anchor="middle">
+    <text x="120" y="288">8.00</text><text x="212" y="248">8.60</text>
+    <text x="300" y="216">9.12</text><text x="392" y="194">9.46</text>
+  </g>
+  <g font-size="12" fill="#33443B" text-anchor="middle">
+    <text x="120" y="352">0 票</text><text x="210" y="352">2 票</text>
+    <text x="300" y="352">5 票</text><text x="390" y="352">10 票</text>
+  </g>
+  <text x="265" y="374" font-size="12" fill="#6B7C72" text-anchor="middle">单向注入恶意票数（全部打 10 分）</text>
+
+  <g stroke="#E3EAE6" stroke-width="1">
+    <line x1="510" y1="330" x2="790" y2="330"/>
+    <line x1="510" y1="267" x2="790" y2="267"/>
+    <line x1="510" y1="204" x2="790" y2="204"/>
+    <line x1="510" y1="141" x2="790" y2="141"/>
+    <line x1="510" y1="78" x2="790" y2="78"/>
+  </g>
+  <g font-size="11.5" fill="#6B7C72" text-anchor="end">
+    <text x="502" y="334">7.0</text>
+    <text x="502" y="271">8.0</text>
+    <text x="502" y="208">9.0</text>
+  </g>
+
+  <polyline points="560,308 690,331" fill="none" stroke="#0F9D58" stroke-width="2.2"/>
+  <polyline points="560,267 690,288" fill="none" stroke="#F2A03D" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <g fill="#0F9D58"><circle cx="560" cy="308" r="4"/><circle cx="690" cy="331" r="4"/></g>
+  <g fill="#F2A03D"><circle cx="560" cy="267" r="4"/><circle cx="690" cy="288" r="4"/></g>
+  <g font-size="11.5" fill="#0F7A46" text-anchor="middle">
+    <text x="560" y="298">7.29</text><text x="690" y="321">6.89</text>
+  </g>
+  <g font-size="11.5" fill="#B87318" text-anchor="middle">
+    <text x="560" y="257">8.00</text><text x="690" y="278">7.29</text>
+  </g>
+  <g font-size="12" fill="#33443B" text-anchor="middle">
+    <text x="560" y="352">各 1 票</text><text x="690" y="352">各 2 票</text>
+  </g>
+  <text x="650" y="374" font-size="12" fill="#6B7C72" text-anchor="middle">双向注入（1 分与 10 分同时注入）</text>
+
+  <g font-size="12" fill="#33443B">
+    <line x1="90" y1="30" x2="118" y2="30" stroke="#0F9D58" stroke-width="2.2"/>
+    <text x="124" y="34">简单均值</text>
+    <line x1="200" y1="30" x2="228" y2="30" stroke="#F2A03D" stroke-width="2.2" stroke-dasharray="6 4"/>
+    <text x="234" y="34">截尾均值（虚线）</text>
+  </g>
+
+  <text x="410" y="404" font-size="12.5" fill="#6B7C72" text-anchor="middle">图 5-1 恶意注入下简单均值与截尾均值的变化（诚实基线 5 票，均值 8.00）</text>
+</svg>

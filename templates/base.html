@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}反刷分机制验证系统{% endblock %}</title>
+  <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'css/all.min.css' %}" rel="stylesheet">
+  <link href="{% static 'css/app.css' %}?v=3" rel="stylesheet">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">
+    <span class="brand-logo"><i class="fa-solid fa-shield"></i></span>
+    <span>反刷分验证系统<small>nullifier · 一人一书一票</small></span>
+  </div>
+  <nav class="nav-group">
+    <div class="nav-label">功能导航</div>
+    {% for menu in nav_menus %}
+      {% if menu.url_name %}
+        <a class="nav-item {% if request.resolver_match.url_name == menu.url_name %}active{% endif %}"
+           href="{% url menu.url_name %}">
+          <i class="fa-solid {{ menu.icon }}"></i><span>{{ menu.name }}</span>
+        </a>
+      {% else %}
+        <span class="nav-item disabled"><i class="fa-solid {{ menu.icon }}"></i><span>{{ menu.name }}</span></span>
+      {% endif %}
+    {% empty %}
+      <span class="nav-item disabled"><i class="fa-solid fa-lock"></i><span>请登录后查看菜单</span></span>
+    {% endfor %}
+  </nav>
+  <div class="sidebar-foot">
+    {% if user.is_authenticated %}
+      <div class="side-user">
+        <span class="avatar avatar-sm">{{ user.display_name|default:user.username|slice:":1"|upper }}</span>
+        <div class="side-user-meta">
+          <strong>{{ user.display_name|default:user.username }}</strong>
+          <small>{% if user.is_superuser %}超级管理员{% else %}{{ user.role_names }}{% endif %}</small>
+        </div>
+      </div>
+    {% endif %}
+    <div class="side-ver">ScoreContractV2 · 本地区块链</div>
+  </div>
+</aside>
+
+<header class="topbar">
+  <div class="d-flex align-items-center gap-2">
+    <button class="btn btn-sm btn-outline-secondary sidebar-toggle" id="sidebar-toggle" type="button">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <h1 class="page-title">{% block page_title %}{{ current_menu_name|default:"反刷分机制验证系统" }}{% endblock %}</h1>
+  </div>
+  <div class="user-box">
+    {% if chain_status.connected %}
+      <span class="badge text-bg-light border" title="合约地址 {{ chain_status.full_contract }}">
+        <i class="fa-solid fa-circle-check text-success me-1"></i>区块 {{ chain_status.block }}
+        <span class="d-none d-xl-inline">· {{ chain_status.contract }} · 中继 {{ chain_status.balance }} ETH</span>
+      </span>
+    {% else %}
+      <span class="badge text-bg-danger" title="{{ chain_status.error }}">
+        <i class="fa-solid fa-plug-circle-xmark me-1"></i>链未连接
+      </span>
+    {% endif %}
+    {% if user.is_authenticated %}
+      <span class="badge text-bg-light">{% if user.is_superuser %}超级管理员{% else %}{{ user.role_names }}{% endif %}</span>
+      <span class="avatar">{{ user.display_name|default:user.username|slice:":1"|upper }}</span>
+      <span class="small text-secondary">{{ user.display_name|default:user.username }}</span>
+      <form method="post" action="{% url 'logout' %}" class="m-0">
+        {% csrf_token %}
+        <button class="btn btn-sm btn-outline-secondary">退出</button>
+      </form>
+    {% else %}
+      <a class="btn btn-sm btn-primary" href="{% url 'login' %}">登录</a>
+    {% endif %}
+  </div>
+</header>
+
+<main class="main">
+  {% if not chain_status.connected %}
+    <div class="alert alert-warning py-2 small">
+      <i class="fa-solid fa-triangle-exclamation me-1"></i>
+      区块链节点未连接，锚定与打分功能暂不可用。请启动 Ganache 并确认合约地址。
+      <span class="text-secondary">（{{ chain_status.error }}）</span>
+    </div>
+  {% endif %}
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{% if message.tags == 'error' %}danger{% elif message.tags %}{{ message.tags }}{% else %}secondary{% endif %} py-2">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+<script>
+  const sidebarToggle = document.getElementById("sidebar-toggle");
+  if (sidebarToggle) {
+    sidebarToggle.addEventListener("click", () => document.body.classList.toggle("sidebar-open"));
+  }
+</script>
+</body>
+</html>
